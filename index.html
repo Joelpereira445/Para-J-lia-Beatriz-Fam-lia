@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Uma palavra de luz para você, Julia ✨</title>
+  <meta property="og:title" content="Uma palavra de luz para você, Julia ✨">
+  <meta property="og:description" content="Separei algo especial e cheio de carinho para o seu dia.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, #0d261e 0%, #16382c 48%, #2d1626 100%);
+      font-family: 'Outfit', sans-serif;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .glow-verde {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.24) 0%, rgba(52, 211, 153, 0) 70%);
+      top: -60px;
+      left: -60px;
+      filter: blur(35px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-rosa {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.22) 0%, rgba(244, 114, 182, 0) 70%);
+      bottom: -60px;
+      right: -60px;
+      filter: blur(35px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(15, 29, 24, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(167, 243, 208, 0.16);
+      border-radius: 26px;
+      padding: 30px 22px;
+      max-width: 430px;
+      width: 100%;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .selo {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fbcfe8;
+      background: rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(244, 114, 182, 0.28);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: #ecfdf5;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .subtexto {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .opcoes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-opcao {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(167, 243, 208, 0.16);
+      border-radius: 16px;
+      padding: 12px 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .btn-opcao:hover {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .btn-opcao.ativo {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(236, 72, 153, 0.25));
+      border-color: #f472b6;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .caixa-mensagem {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(244, 114, 182, 0.22);
+      border-radius: 18px;
+      padding: 18px 16px;
+      min-height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 20px;
+      animation: surgir 0.3s ease;
+    }
+
+    .titulo-mensagem {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+
+    .texto-mensagem {
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: #f8fafc;
+    }
+
+    .btn-bencao {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10b981 0%, #ec4899 100%);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-bencao:active {
+      transform: scale(0.97);
+    }
+
+    .encerramento {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(110, 231, 183, 0.1);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      text-align: center;
+      animation: surgir 0.4s ease;
+    }
+
+    .encerramento p {
+      color: #ecfdf5;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    @keyframes surgir {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-verde"></div>
+  <div class="glow-rosa"></div>
+
+  <main class="card">
+    <span class="selo">Uma palavra de luz para o seu dia ✨</span>
+    <h1>Oi, Julia!</h1>
+    <p class="subtexto">
+      Passando aqui rapidinho só para te lembrar de algumas verdades importantes sobre você hoje. Toque nas opções abaixo no seu tempo:
+    </p>
+
+    <div class="opcoes-grid">
+      <button type="button" class="btn-opcao ativo" onclick="mostrarMensagem('luz', this)">✨ Sobre a sua luz</button>
+      <button type="button" class="btn-opcao" onclick="mostrarMensagem('amor', this)">💛 Amor de Deus e da família</button>
+      <button type="button" class="btn-opcao" onclick="mostrarMensagem('caminhada', this)">🌿 Nossa caminhada</button>
+      <button type="button" class="btn-opcao" onclick="mostrarMensagem('apoio', this)">🙏 Verdade e apoio</button>
+    </div>
+
+    <section class="caixa-mensagem" aria-live="polite">
+      <div class="titulo-mensagem" id="titulo-msg">✨ Sobre a sua luz</div>
+      <p class="texto-mensagem" id="texto-msg">
+        Julia, você tem um jeito único e especial que faz diferença por onde passa. Nunca duvide do seu valor, da sua força e da pessoa incrível que você é. Que a sua luz continue brilhando!
+      </p>
+    </section>
+
+    <button type="button" class="btn-bencao" onclick="receberBencao()">Receber essa bênção ✨</button>
+
+    <div class="encerramento" id="msg-encerramento">
+      <p>
+        Amém! Que o seu dia seja leve e muito abençoado, Julia. Conta comigo sempre! 🌟
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const conteudos = {
+      luz: {
+        titulo: '✨ Sobre a sua luz',
+        texto: 'Julia, você tem um jeito único e especial que faz diferença por onde passa. Nunca duvide do seu valor, da sua força e da pessoa incrível que você é. Que a sua luz continue brilhando!'
+      },
+      amor: {
+        titulo: '💛 Amor de Deus e da família',
+        texto: 'Lembre-se sempre de que você é muito amada — por Deus, que cuida de cada detalhe da sua vida, por toda a nossa família e por mim também. Você nunca está sozinha.'
+      },
+      caminhada: {
+        titulo: '🌿 Nossa caminhada',
+        texto: 'Mesmo com a distância e as poucas vezes que nos vimos até hoje, sou muito grato a Deus por ter cruzado nossos caminhos e por ter você como minha irmã. Torço sempre pelo seu melhor!'
+      },
+      apoio: {
+        titulo: '🙏 Verdade e apoio',
+        texto: "Eu sei que nem sempre os dias são fáceis ou leves, e que existem momentos de dificuldade, cansaço ou vontade de ficar na sua, sentindo-se sozinha. Mesmo de longe, quero que você saiba que pode contar comigo — e, mais ainda, que Deus está perto de você em cada fase. Como diz em Salmos 34:18: 'Perto está o Senhor dos que têm o coração quebrantado e salva os de espírito oprimido.'"
+      }
+    };
+
+    function mostrarMensagem(chave, botaoClicado) {
+      const botoes = document.querySelectorAll('.btn-opcao');
+      botoes.forEach(btn => btn.classList.remove('ativo'));
+      botaoClicado.classList.add('ativo');
+
+      document.getElementById('titulo-msg').textContent = conteudos[chave].titulo;
+      document.getElementById('texto-msg').textContent = conteudos[chave].texto;
+    }
+
+    function receberBencao() {
+      const encerramento = document.getElementById('msg-encerramento');
+      encerramento.style.display = 'block';
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 75,
+          spread: 70,
+          origin: { y: 0.65 },
+          colors: ['#34d399', '#f472b6', '#fbcfe8', '#ffffff']
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>
